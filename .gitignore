@@ -1,0 +1,31 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境
+venv/
+env/
+ENV/
+
+# 项目生成的临时文件
+*.png
+*.jpg
+*.jpeg
+temp_*
+
+# 保存的数据文件 (建议不上传用户数据)
+saved_data/
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db

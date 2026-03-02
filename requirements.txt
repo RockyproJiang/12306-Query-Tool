@@ -1,0 +1,7 @@
+tkinter
+requests
+pandas
+matplotlib
+numpy
+Pillow
+adjustText
