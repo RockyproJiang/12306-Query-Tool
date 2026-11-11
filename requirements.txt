@@ -1,4 +1,3 @@
-tkinter
 requests
 pandas
 matplotlib

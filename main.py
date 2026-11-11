@@ -1,11 +1,3 @@
-
----
-
-#### 文件 4: `main.py`
-将你提供的代码保存为 `main.py`。
-*(我对代码做了微小的格式调整，确保没有语法错误，并添加了必要的注释头)*
-
-```python
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext
 from datetime import datetime, timedelta
@@ -887,26 +879,47 @@ class TravelQueryApp:
         # 显示分隔线
         separator_length = sum(width for _, _, width in display_columns)
         self.display_message("-" * separator_length + "\n")
-        
         # 显示数据行（最多显示50行）
         max_rows = min(50, len(df))
         for i in range(max_rows):
             row = df.iloc[i]
             row_line = ""
             for col_name, _, width in display_columns:
-                if col_name in row:
-                    value = row[col_name]
-                    
-                    # 处理空值
-                    if pd.isna(value):
+                value = row[col_name] if col_name in row else ""
+
+                # 处理空值
+                if pd.isna(value):
+                    display_value = "-"
+                # 处理价格列
+                elif col_name in ['zy_price', 'ze_price', 'swz_price']:
+                    if value == 0 or value == 0.0:
                         display_value = "-"
-                    # 处理价格列
-                    elif col_name in ['zy_price', 'ze_price', 'swz_price']:
-                        if value == 0 or value == 0.0:
-                            display_value = "-"
-                        else:
-                            # 显示为整数价格
-                            display_value = f"¥{int(value)}"
-                    # 处理其他列
                     else:
-                        display_value
+                        display_value = f"¥{int(value)}"
+                # 处理其他列
+                else:
+                    display_value = str(value)
+
+                # 按显示宽度补齐空格（中文按 2 个宽度计算）
+                value_width = get_display_width(display_value)
+                padding = width - value_width
+                if padding < 0:
+                    display_value = display_value[:max(1, width)]
+                    padding = 0
+                row_line += display_value + " " * padding
+
+            self.display_message(row_line + "\n")
+
+        if len(df) > max_rows:
+            self.display_message(f"（仅显示前 {max_rows} 行，共 {len(df)} 行）\n")
+
+    def display_message(self, message):
+        """向结果文本框追加文本并自动滚动到底部。"""
+        self.info_text.insert(tk.END, message)
+        self.info_text.see(tk.END)
+
+
+if __name__ == '__main__':
+    root = tk.Tk()
+    TravelQueryApp(root)
+    root.mainloop()
